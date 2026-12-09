@@ -44,4 +44,4 @@ Not in the notes yet: MCP prompts in the client, Anthropic apps, the rest of Age
 - [[Claude-Technologies-Reference#Client SDK|Client SDK (reference)]]
 - [[Agentic-Loop-Message-Cycle|Agentic Loop: The Message Cycle]]
 - [[Inference-Next-Token-Prediction|Inference: How Claude Predicts the Next Token]]: what happens inside the model
-- [[Courses-by-Anthropic|Courses by Anthropic]]: course 2, Building with the Claude API
+- [[Courses-by-Anthropic-Overview|Courses by Anthropic]]: course 2, Building with the Claude API

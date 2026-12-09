@@ -3,7 +3,7 @@ type: "resource"
 aliases:
   - "Courses by Anthropic"
 ---
-# Courses by Anthropic
+# Courses by Anthropic Overview
 
 | #   | Course                                       | Est. time | Lessons  |
 | --- | -------------------------------------------- | --------- | -------- |

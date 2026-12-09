@@ -14,7 +14,7 @@ It is better if we read through once, so we have a clear idea from none other th
 
 ### Claude Official (Related) Courses
 ---
-[[Courses-by-Anthropic|Courses by Anthropic]] that indirectly help prepare:
+[[Courses-by-Anthropic-Overview|Courses by Anthropic]] that indirectly help prepare:
 https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification#ccarf-prep
 
 ### Guided Roadmap by 3rd party Vendor

@@ -41,7 +41,7 @@ The exam shows 4 of these 6 at random. [[Exam-Scenarios|How to tell them apart]]
 
 ## Resources
 - [[CCA-F-Syllabus|CCA-F Syllabus]]: exam guide, courses, roadmap and mock exams
-- [[Courses-by-Anthropic|Courses by Anthropic]]
+- [[Courses-by-Anthropic-Overview|Courses by Anthropic]]
 - [[assets/Official-Exam-Guide.pdf|Official exam guide (PDF)]]
 
 ## Not confident yet
