@@ -15,7 +15,7 @@ aliases:
 ---
 # RAG and Agentic Search
 
-← [[Claude-API-Tool-Use|Tool Use with Claude]] · [[Claude-API-Anthropic-Client-SDK|All chapters]] · [[Claude-API-Features-of-Claude|Features of Claude]] →
+← [[Claude-API-Tool-Use|Tool Use with Claude]] · [[Building-with-the-Claude-API-Course-Overview|All chapters]] · [[Claude-API-Features-of-Claude|Features of Claude]] →
 
 Retrieval Augmented Generation (RAG): split a long document into chunks, find the chunks closest to the user's question, and put only those in the prompt.
 

@@ -16,7 +16,7 @@ aliases:
 ---
 # Model Context Protocol
 
-← [[Claude-API-Features-of-Claude|Features of Claude]] · [[Claude-API-Anthropic-Client-SDK|All chapters]] · [[Claude-API-Agents-and-Workflows|Agents and Workflows]] →
+← [[Claude-API-Features-of-Claude|Features of Claude]] · [[Building-with-the-Claude-API-Course-Overview|All chapters]] · [[Claude-API-Agents-and-Workflows|Agents and Workflows]] →
 
 MCP is a communication layer that gives Claude tools and context without you writing all the tool code yourself. Each primitive below shows the server side, then the client side (prompts: server side only so far).
 

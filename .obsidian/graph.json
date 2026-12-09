@@ -36,7 +36,7 @@
       }
     },
     {
-      "query": "path:Reference OR path:Resources",
+      "query": "path:Reference OR path:Resources OR path:Courses-by-Anthropic",
       "color": {
         "a": 1,
         "rgb": 10192852

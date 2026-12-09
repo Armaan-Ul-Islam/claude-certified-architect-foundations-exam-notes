@@ -34,7 +34,7 @@
 		{"id":"7a2a201fac989cb8","type":"text","x":2020,"y":320,"width":300,"height":70,"text":"[[Exam-Tips|Exam Tips]]"},
 		{"id":"9d41c7e2a6b80f35","type":"text","x":2020,"y":410,"width":300,"height":70,"text":"[[Inference-Next-Token-Prediction|Inference: How Claude Predicts the Next Token]]"},
 		{"id":"1b963e94fd31f0c0","type":"group","x":2400,"y":0,"width":340,"height":770,"label":"Claude API course"},
-		{"id":"5b8e3f1d9c2a4e70","type":"text","x":2420,"y":50,"width":300,"height":70,"text":"**[[Claude-API-Anthropic-Client-SDK|Claude API: Anthropic Client SDK]]**"},
+		{"id":"5b8e3f1d9c2a4e70","type":"text","x":2420,"y":50,"width":300,"height":70,"text":"**[[Building-with-the-Claude-API-Course-Overview|Building with the Claude API]]**"},
 		{"id":"66d5ae7da5f55d38","type":"text","x":2420,"y":140,"width":300,"height":70,"text":"[[Claude-API-Accessing-Claude|Accessing Claude with the API]]"},
 		{"id":"83d692f3d9b7cb0d","type":"text","x":2420,"y":230,"width":300,"height":70,"text":"[[Claude-API-Prompt-Evaluation-and-Engineering|Prompt Evaluation and Engineering]]"},
 		{"id":"4499aea146878ef3","type":"text","x":2420,"y":320,"width":300,"height":70,"text":"[[Claude-API-Tool-Use|Tool Use with Claude]]"},

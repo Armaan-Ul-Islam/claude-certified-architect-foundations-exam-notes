@@ -6,13 +6,14 @@ tags:
   - "python"
   - "claude-api-course"
 aliases:
+  - "Claude API: Anthropic Client SDK"
   - "Anthropic Client SDK"
   - "Python Client SDK"
   - "Anthropic Python SDK"
   - "Claude API in Python"
   - "Building with the Claude API"
 ---
-# Claude API: Anthropic Client SDK
+# Building with the Claude API Course Overview
 
 Calling the Claude API from Python with the `anthropic` package, the Client SDK, following Anthropic's course [Building with the Claude API](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api). For how it differs from the Agent SDK, see [[Agent-SDK-vs-Client-SDK|Agent SDK vs Client SDK]].
 

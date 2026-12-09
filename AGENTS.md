@@ -6,8 +6,9 @@ Obsidian vault of study notes for the Claude Certified Architect – Foundations
 - `Concepts/`: one topic per note.
 - `Domains/`: the 5 exam domains. Each task statement is a heading listing the notes that cover it.
 - `Scenarios/`: the 6 exam scenarios, plus `Exam-Scenarios.md` on telling them apart.
-- `Reference/`, `Resources/`: technology reference; exam guide, courses and links.
-- `Reference/Building-with-the-Claude-API-Course/`: Anthropic's Building with the Claude API course, one `Claude-API-*.md` note per chapter (prompt evaluation and prompt engineering share one), listed in the hub `Claude-API-Anthropic-Client-SDK.md`. Each starts with links to the previous chapter, the hub and the next. New course material goes in its chapter's note.
+- `Reference/`, `Resources/`: technology reference; exam guide and links.
+- `Courses-by-Anthropic/`: Anthropic's courses, listed in `Courses-by-Anthropic-Overview.md`, one subfolder per course with notes.
+- `Courses-by-Anthropic/Building-with-the-Claude-API-Course/`: Anthropic's Building with the Claude API course, one `Claude-API-*.md` note per chapter (prompt evaluation and prompt engineering share one), listed in the hub `Building-with-the-Claude-API-Course-Overview.md`. Each starts with links to the previous chapter, the hub and the next. New course material goes in its chapter's note.
 - `assets/`: every image, PDF and HTML diagram, including the official exam guide.
 - `Study-Tracker.base`, `Exam-Map.canvas`, `Exam-Tips.md`: views built from the notes.
 

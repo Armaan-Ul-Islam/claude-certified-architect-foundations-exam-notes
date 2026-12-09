@@ -14,7 +14,7 @@ aliases:
 ---
 # Prompt Evaluation and Engineering
 
-← [[Claude-API-Accessing-Claude|Accessing Claude with the API]] · [[Claude-API-Anthropic-Client-SDK|All chapters]] · [[Claude-API-Tool-Use|Tool Use with Claude]] →
+← [[Claude-API-Accessing-Claude|Accessing Claude with the API]] · [[Building-with-the-Claude-API-Course-Overview|All chapters]] · [[Claude-API-Tool-Use|Tool Use with Claude]] →
 
 Two course chapters in one note: how to measure a prompt, then techniques that improve it.
 

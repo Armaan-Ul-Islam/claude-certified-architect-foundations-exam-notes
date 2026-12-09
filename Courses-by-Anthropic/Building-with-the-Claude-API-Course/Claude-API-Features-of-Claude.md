@@ -27,7 +27,7 @@ aliases:
 ---
 # Features of Claude
 
-← [[Claude-API-RAG|RAG and Agentic Search]] · [[Claude-API-Anthropic-Client-SDK|All chapters]] · [[Claude-API-Model-Context-Protocol|Model Context Protocol]] →
+← [[Claude-API-RAG|RAG and Agentic Search]] · [[Building-with-the-Claude-API-Course-Overview|All chapters]] · [[Claude-API-Model-Context-Protocol|Model Context Protocol]] →
 
 <br>
 

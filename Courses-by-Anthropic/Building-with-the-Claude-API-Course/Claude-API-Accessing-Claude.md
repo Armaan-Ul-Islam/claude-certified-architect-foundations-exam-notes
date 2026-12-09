@@ -11,7 +11,7 @@ aliases:
 ---
 # Accessing Claude with the API
 
-[[Claude-API-Anthropic-Client-SDK|All chapters]] · [[Claude-API-Prompt-Evaluation-and-Engineering|Prompt Evaluation and Engineering]] →
+[[Building-with-the-Claude-API-Course-Overview|All chapters]] · [[Claude-API-Prompt-Evaluation-and-Engineering|Prompt Evaluation and Engineering]] →
 
 <br>
 
