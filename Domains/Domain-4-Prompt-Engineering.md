@@ -23,6 +23,7 @@ aliases:
 
 ## 4.4 Implement validation, retry, and feedback loops for extraction quality
 - [[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]
+- [[Claude-API-Agents-and-Workflows#Evaluator-optimizer|Evaluator-optimizer (Claude API course)]]: the grader's feedback goes into the next attempt
 
 ## 4.5 Design efficient batch processing strategies
 - [[Message-Batches-API|Message Batches API]]
@@ -32,3 +33,5 @@ aliases:
 ## 4.6 Design multi-instance and multi-pass review architectures
 - [[Claude-API-Features-of-Claude#Extended thinking|Extended thinking (Claude API course)]]: no substitute for an independent review instance
 - [[Inference-Next-Token-Prediction#^exam-tip|Attention dilution (background)]]: per-file passes plus an integration pass
+- [[Context-Dilution|Context Dilution]]: attention dilution next to its two neighbours
+- [[Claude-API-Agents-and-Workflows#Evaluator-optimizer|Evaluator-optimizer (Claude API course)]]: a separate grader call, not self-review

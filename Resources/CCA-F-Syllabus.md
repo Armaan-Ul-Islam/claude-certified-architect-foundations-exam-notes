@@ -32,6 +32,8 @@ https://claudecertificationguide.com/ccar-f
 
 Mock question by Anthropic: https://drive.google.com/file/d/1KHXxFiz-R9mp0bK0teZbUZOLEXPnXTkq/view
 
+Quiz practice repo: sessions > ++ materials > ccarf-quiz-practice
+
 ### Linkedin Activist: Matthew Purcell
 ---
 https://www.linkedin.com/in/purcellmatthew/

@@ -46,3 +46,4 @@ flowchart LR
 ## Concepts in play
 - [[Glob]]: `paths:` globs in `.claude/rules`
 - [[Claude-Technologies-Reference#Claude Code configuration|CLAUDE.md, rules, commands, skills and plan mode (reference)]]
+- [[Context-Dilution|Context Dilution]]: a long session degrades; `/compact` and the Explore subagent keep it usable

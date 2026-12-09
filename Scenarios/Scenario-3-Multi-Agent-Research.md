@@ -51,4 +51,6 @@ flowchart LR
 - [[Preserving-Attribution|Passing Information Between Agents & Preserving Attribution]]: every claim keeps its source between agents
 - [[Task-Decomposition|Decomposition]]: splitting "AI in software development" too narrowly
 - [[Agent-SDK-vs-Client-SDK|Agent SDK vs Client SDK]]: built with the Agent SDK
+- [[Claude-API-Agents-and-Workflows#Parallelization|Parallelization (Claude API course)]]: several Task calls in one coordinator response run the subagents in parallel
+- [[Claude-API-Agents-and-Workflows#Routing|Routing (Claude API course)]]: the coordinator picks which subagents a query needs
 - [[Claude-Technologies-Reference#All together Scenario 3 as configuration|This scenario as Agent SDK configuration (reference)]]

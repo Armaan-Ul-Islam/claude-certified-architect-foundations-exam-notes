@@ -110,7 +110,7 @@ Low **temperature** sharpens the odds toward `mat`; high evens them out ([[Claud
 - **Earlier work is reused.** Prompt caching skips a prefix that was already processed ([[Claude-Technologies-Reference#Prompt caching|prompt caching]]).
 
 > [!tip] Exam tip
-> A bigger context window doesn't fix attention dilution. Split the work into focused passes, one per file plus an integration pass ([[Domain-4-Prompt-Engineering#4.6 Design multi-instance and multi-pass review architectures|Task 4.6]]), and put key findings first, since the middle of a long input is easy to miss ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]]).
+> A bigger context window doesn't fix [[Context-Dilution|attention dilution]]. Split the work into focused passes, one per file plus an integration pass ([[Domain-4-Prompt-Engineering#4.6 Design multi-instance and multi-pass review architectures|Task 4.6]]), and put key findings first, since the middle of a long input is easy to miss ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]]).
 
 ^exam-tip
 

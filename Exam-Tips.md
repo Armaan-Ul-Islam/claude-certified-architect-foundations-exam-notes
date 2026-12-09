@@ -27,6 +27,17 @@ Every exam tip in the vault on one page. Each tip is embedded from its note, so 
 **[[Tool-Choice|Tool Choice]]**
 ![[Tool-Choice#^exam-tip]]
 
+**[[Claude-API-Model-Context-Protocol|Model Context Protocol]]**
+![[Claude-API-Model-Context-Protocol#^exam-tip]]
+
+**[[Claude-API-Agents-and-Workflows#Routing|Agents and Workflows: Routing]]**
+![[Claude-API-Agents-and-Workflows#^exam-tip-2]]
+
+## [[Domain-3-Claude-Code-Configuration|Domain 3: Claude Code Configuration & Workflows]]
+
+**[[Claude-Code-Headless-Mode|Claude Code Headless Mode]]**
+![[Claude-Code-Headless-Mode#^exam-tip]]
+
 ## [[Domain-4-Prompt-Engineering|Domain 4: Prompt Engineering & Structured Output]]
 
 **[[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]**
@@ -34,6 +45,14 @@ Every exam tip in the vault on one page. Each tip is embedded from its note, so 
 
 **[[Message-Batches-API|Message Batches API]]**
 ![[Message-Batches-API#^exam-tip]]
+
+**[[Claude-API-Agents-and-Workflows#Evaluator-optimizer|Agents and Workflows: Evaluator-optimizer]]**
+![[Claude-API-Agents-and-Workflows#^exam-tip]]
+
+## [[Domain-5-Context-Management|Domain 5: Context Management & Reliability]]
+
+**[[Confidence-Calibration|Confidence Calibration & Human Review]]**
+![[Confidence-Calibration#^exam-tip]]
 
 ## Across domains
 

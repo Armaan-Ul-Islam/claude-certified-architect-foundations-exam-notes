@@ -81,7 +81,7 @@ The tools stay listed, so the prompt cache still works, but Claude can't call th
 
 ^exam-tip
 
-**Exam vs real code:** learn all four, as the guide lists them. The newest models (Opus 5.5, Sonnet 5.5, Fable 5.1) reject `any` and forced selection with an error. There you use `auto`, tell Claude in the prompt which tool to call, and set `strict: true` on the tool so its input always matches the schema.
+**Exam vs real code:** the guide lists three: `auto`, `any` and forced. `none` isn't in it. The newest models (Opus 5.5, Sonnet 5.5, Fable 5.1) reject `any` and forced selection with an error. There you use `auto`, tell Claude in the prompt which tool to call, and set `strict: true` on the tool so its input always matches the schema.
 
 ## Related
 - [[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]

@@ -17,5 +17,10 @@ confident: false
 
 ![Claude Code headless example](../assets/Claude-Code-Headless-Example.png)
 
+> [!tip] Exam tip
+> A CI job that hangs waiting for input needs `-p` (`--print`). `CLAUDE_HEADLESS=true` and `--batch` don't exist, and `< /dev/null` isn't the fix ([[Domain-3-Claude-Code-Configuration#3.6 Integrate Claude Code into CI/CD pipelines|Task 3.6]]).
+
+^exam-tip
+
 ## Related
 - [[Claude-Technologies-Reference#Claude Code CLI|Claude Code CLI flags (reference)]]

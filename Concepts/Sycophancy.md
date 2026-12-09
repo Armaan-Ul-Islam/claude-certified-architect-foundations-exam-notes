@@ -1,5 +1,10 @@
 ---
 type: "concept"
+tags:
+  - "llm-basics"
+aliases:
+  - "Sycophantic"
+  - "People-pleasing"
 confident: false
 ---
 # Sycophancy (not in the exam guide)

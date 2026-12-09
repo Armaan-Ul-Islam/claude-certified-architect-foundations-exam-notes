@@ -28,8 +28,8 @@ confident: false
 
 **Key points:**
 - Send it **once, as structured data**. Don't send plain text plus a separate list of sources.
-- Every claim **stays attached to its source** at every handoff, so the final report can cite exactly where each fact came from.
-- If findings are merged into one block of plain text, the link between claim and source is lost and can't be rebuilt.
+- If findings are merged into one block of plain text, the link between claim and source is lost and can't be rebuilt, so every claim keeps its source at every handoff.
+- On the exam ([[Domain-5-Context-Management#5.6 Preserve information provenance and handle uncertainty in multi-source synthesis|Task 5.6]]): when two credible sources disagree, keep both values, each with its source, and never pick one. Give each record a date, so an older and a newer figure aren't read as a contradiction.
 
 ## Related
 - [[Passing-Context-to-Subagents|Synthesis Subagent & Passing Context to Subagents]]

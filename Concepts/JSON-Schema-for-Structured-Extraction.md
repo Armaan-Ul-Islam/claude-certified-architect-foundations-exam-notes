@@ -72,7 +72,7 @@ There's **one JSON schema**. It defines the *shape* of the data and is passed to
 ```
 Set `tool_choice: {"type": "tool", "name": "extract_invoice"}` so Claude must answer by calling this tool.
 - `due_date` can be `null`: if the document has no due date, Claude returns `null` instead of inventing one.
-- `category` has `"other"` for cases that don't fit the list.
+- `category` has `"other"` for cases that don't fit the list. The guide pairs it with a free-text detail field, so the real value isn't lost, and adds `"unclear"` for ambiguous cases.
 
 
 ## 2. Claude's output: JSON that fits the shape
@@ -100,13 +100,16 @@ The structure is guaranteed: no broken JSON, no wrong types.
 ## 3. Your validation code: does it make sense?
 900 + 200 = 1100, but `stated_total` is 1000. The schema can't catch that. Your code spots it and retries, sending Claude the document, its previous answer and the specific error: "line items sum to 1100 but stated_total is 1000".
 
+The guide's variant: Claude also extracts a `calculated_total` next to `stated_total`, plus a `conflict_detected` boolean for inconsistent sources, so the mismatch shows in the output. The checking code is typically a Pydantic validator ([[Domain-4-Prompt-Engineering#4.4 Implement validation, retry, and feedback loops for extraction quality|Task 4.4]]).
+
 **In short:** the schema guarantees the **shape**; your validation code catches **wrong values**.
 
 > [!tip] Exam tip
-> Retrying fixes format and structure mistakes, but not information that simply isn't in the document. That field should be `null`, or the extraction goes to human review.
+> Retrying fixes format and structure mistakes, but not information that simply isn't in the document. That field should be `null`, or the extraction goes to [[Confidence-Calibration|human review]].
 
 ^exam-tip
 
 ## Related
 - [[Tool-Choice|Tool Choice]]
+- [[Scenario-6-Structured-Extraction|Scenario 6]]
 - [[Message-Batches-API|Message Batches API]]

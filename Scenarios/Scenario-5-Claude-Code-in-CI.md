@@ -45,4 +45,7 @@ flowchart LR
 - [[Claude-Code-Headless-Mode|Claude Code Headless Mode]]: `claude -p` runs in the pipeline
 - [[Task-Decomposition|Decomposition]]: per-file passes, then one cross-file pass
 - [[Message-Batches-API|Message Batches API]]: batch the nightly work, not the blocking pre-merge check
+- [[Claude-API-Agents-and-Workflows#Evaluator-optimizer|Evaluator-optimizer (Claude API course)]]: the reviewer is a separate instance, not the session that wrote the code
+- [[Context-Dilution|Context Dilution]]: why one pass over a big PR gives uneven, contradictory findings
+- [[Claude-API-Prompt-Evaluation-and-Engineering#Be specific|Be specific (Claude API course)]]: explicit review criteria, the lever against false positives
 - [[Claude-Technologies-Reference#Claude Code CLI|Claude Code CLI flags (reference)]]

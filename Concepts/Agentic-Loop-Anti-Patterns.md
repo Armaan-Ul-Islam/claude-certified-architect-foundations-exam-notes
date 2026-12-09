@@ -51,7 +51,7 @@ while True:
     if response.stop_reason == "end_turn":
         break
     if response.stop_reason == "tool_use":
-        tool_results = run_tools(response.content)
+        tool_results = run_tools(response)
         messages.append({"role": "user", "content": tool_results})
 ```
 
