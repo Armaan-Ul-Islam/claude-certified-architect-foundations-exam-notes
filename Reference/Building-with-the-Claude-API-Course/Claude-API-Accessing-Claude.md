@@ -20,19 +20,21 @@ aliases:
 
 What happens inside the model at each stage, step by step and with interactive diagrams: [[Inference-Next-Token-Prediction|Inference: How Claude Predicts the Next Token]].
 
-![Your app sends a request to your server, whose Anthropic SDK calls the Anthropic API, and the response comes back the same way](../assets/Accessing-the-API-Overview.png)
+![Your app sends a request to your server, whose Anthropic SDK calls the Anthropic API, and the response comes back the same way](../../assets/Accessing-the-API-Overview.png)
 
-![Request fields: API key, model, messages, max tokens](../assets/Accessing-the-API-Request-Fields.png)
+![Request fields: API key, model, messages, max tokens](../../assets/Accessing-the-API-Request-Fields.png)
 
-![Tokenization splits the input into tokens](../assets/Accessing-the-API-Tokenization.png)
+![Tokenization splits the input into tokens](../../assets/Accessing-the-API-Tokenization.png)
 
-![Contextualization relates each token's embedding to the others](../assets/Accessing-the-API-Contextualization.png)
+![Contextualization relates each token's embedding to the others](../../assets/Accessing-the-API-Contextualization.png)
 
-![Generation: the output layer gives each possible next token a probability](../assets/Accessing-the-API-Generation.png)
+![Generation: the output layer gives each possible next token a probability](../../assets/Accessing-the-API-Generation.png)
 
-![Generation stops at max tokens, a stop sequence or an end-of-sequence token](../assets/Accessing-the-API-Stop-Conditions.png)
+![Generation stops at max tokens, a stop sequence or an end-of-sequence token](../../assets/Accessing-the-API-Stop-Conditions.png)
 
-![Response fields: message, usage, stop reason](../assets/Accessing-the-API-Response-Fields.png)
+![Response fields: message, usage, stop reason](../../assets/Accessing-the-API-Response-Fields.png)
+
+Tokenization and model internals are out of scope for the exam.
 
 <br>
 
@@ -68,12 +70,12 @@ client = Anthropic()
 model = "claude-opus-5-5"
 ```
 
+Authentication and API keys are out of scope for the exam.
+
 <br>
 
 ## Making Your First Request
 ---
-
-Here's a complete example of making a request to Claude:
 
 ```python
 message = client.messages.create(
@@ -88,10 +90,11 @@ message = client.messages.create(
 )
 ```
 
-- `model`: which Claude model answers.
 - `max_tokens`: a hard cap on the reply, not a length hint ([[Agentic-Loop-Message-Cycle#^max-tokens-cutoff|why]]).
 - `messages`: the conversation so far, here a single `user` message ([[User-vs-Assistant-Messages|roles]]).
 - Returns one assistant message: `content`, `stop_reason`, `usage` ([[Claude-Technologies-Reference#Response fields|response fields]]).
+
+On the exam: the reply's `stop_reason` (`tool_use` or `end_turn`) decides whether an agentic loop continues ([[Domain-1-Agentic-Architecture#1.1 Design and implement agentic loops for autonomous task execution|Task 1.1]]).
 
 <br>
 
@@ -104,6 +107,8 @@ message = client.messages.create(
 message.content[0].text  # By order: breaks if a thinking block comes first
 next(block.text for block in message.content if block.type == "text")  # By type
 ```
+
+On the exam: text in a reply doesn't mean the agent is done; the loop goes by `stop_reason` ([[Domain-1-Agentic-Architecture#1.1 Design and implement agentic loops for autonomous task execution|Task 1.1]], [[Agentic-Loop-Anti-Patterns|Agentic Loop Anti-Patterns]]).
 
 <br>
 
@@ -127,7 +132,7 @@ def chat(messages):
         max_tokens=1000,
         messages=messages,
     )
-    return message.content[0].text
+    return next(block.text for block in message.content if block.type == "text")
 ```
 
 A follow-up question that relies on the first answer:
@@ -153,6 +158,8 @@ while True:
     print(answer)  # Print the generated text
 ```
 
+On the exam: every request carries the complete history, tool results included ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]], [[Domain-1-Agentic-Architecture#1.1 Design and implement agentic loops for autonomous task execution|Task 1.1]]).
+
 <br>
 
 ## System Prompts
@@ -173,23 +180,23 @@ def chat(messages):
         messages=messages,
         system=system,
     )
-    return message.content[0].text
+    return next(block.text for block in message.content if block.type == "text")
 ```
+
+On the exam: a system prompt is guidance, not a guarantee, so a step that must happen is enforced in code ([[Domain-1-Agentic-Architecture#1.4 Implement multi-step workflows with enforcement and handoff patterns|Task 1.4]], [[Deterministic-Compliance|Deterministic Compliance]]). Its wording can also skew tool selection ([[Domain-2-Tool-Design-and-MCP#2.1 Design effective tool interfaces with clear descriptions and boundaries|Task 2.1]]).
 
 <br>
 
 ## Temperature
 ---
 
-`temperature` (0 to 1) changes how likely each next token is to be picked: low gives predictable output, high gives varied output ([[Inference-Next-Token-Prediction#Picking the next token|how the pick works]]).
+`temperature` (0 to 1) changes how likely each next token is to be picked: low gives predictable output, high makes varied output more likely, never guaranteed ([[Inference-Next-Token-Prediction#Picking the next token|how the pick works]]).
 
-Remember that temperature doesn't guarantee different outputs - it just changes the probability of getting them.
+![Claude gives each possible next token a selection probability](../../assets/Temperature-Next-Token-Probabilities.png)
 
-![Claude gives each possible next token a selection probability](../assets/Temperature-Next-Token-Probabilities.png)
+![Low temperature gives more deterministic output, high temperature more random output](../../assets/Temperature-Low-vs-High.png)
 
-![Low temperature gives more deterministic output, high temperature more random output](../assets/Temperature-Low-vs-High.png)
-
-![Temperature ranges: low for facts, code and extraction; medium for summaries and teaching; high for brainstorming and creative writing](../assets/Temperature-Ranges.png)
+![Temperature ranges: low for facts, code and extraction; medium for summaries and teaching; high for brainstorming and creative writing](../../assets/Temperature-Ranges.png)
 
 Set it as a request field:
 
@@ -204,6 +211,8 @@ params = {
 
 Newer models, including `claude-opus-5-5` above, reject `temperature` with a 400 error. It still works on older models such as Claude Sonnet 4.6 with an older SDK.
 
+Temperature isn't in the exam guide. For consistent output, its answer is few-shot examples ([[Domain-4-Prompt-Engineering#4.2 Apply few-shot prompting to improve output consistency and quality|Task 4.2]]).
+
 <br>
 
 ## Response Streaming
@@ -211,7 +220,7 @@ Newer models, including `claude-opus-5-5` above, reject `temperature` with a 400
 
 Streaming sends the reply in pieces as it's generated, so the user sees text right away.
 
-![With streaming, Claude sends the reply as a series of events within a single request](../assets/Response-Streaming-Events.png)
+![With streaming, Claude sends the reply as a series of events within a single request](../../assets/Response-Streaming-Events.png)
 
 ```python
 with client.messages.stream(
@@ -225,6 +234,8 @@ with client.messages.stream(
     final_message = stream.get_final_message()  # Get the complete message for database storage
 ```
 
+Streaming is out of scope for the exam.
+
 <br>
 
 ## Stop Sequences
@@ -232,6 +243,8 @@ with client.messages.stream(
 
 `stop_sequences` ends the reply as soon as Claude writes one of the listed strings. The response then has `stop_reason: "stop_sequence"`.
 
-![Prefilling the assistant message with a JSON code fence and stopping at the closing fence returns only the JSON](../assets/Stop-Sequences-JSON-Prefill.png)
+![Prefilling the assistant message with a JSON code fence and stopping at the closing fence returns only the JSON](../../assets/Stop-Sequences-JSON-Prefill.png)
 
 The slide also prefills the assistant message to start the JSON. Current models, including `claude-opus-5-5`, reject a prefill with a 400 error, so for JSON use tool use with a schema ([[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]).
+
+Stop sequences and prefills aren't in the exam guide. Its route to reliable JSON is that same tool use with a schema ([[Domain-4-Prompt-Engineering#4.3 Enforce structured output using tool use and JSON schemas|Task 4.3]]).

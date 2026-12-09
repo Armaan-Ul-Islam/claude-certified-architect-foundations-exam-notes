@@ -41,7 +41,7 @@ confident: false
 - `**/CLAUDE.md`: every CLAUDE.md, at any level.
 - `**/*.{yml,yaml}`: config files, whichever extension was used.
 
-**Exam link:** the same syntax goes in the `paths:` of `.claude/rules` files, e.g. `paths: ["terraform/**/*"]` or `["**/*.test.*"]` ([[Domain-3-Claude-Code-Configuration#3.3 Apply path-specific rules for conditional convention loading|Task 3.3]]).
+**Exam link:** the same syntax goes in the `paths:` of `.claude/rules` files, e.g. `paths: ["terraform/**/*"]` or `["**/*.test.*"]` ([[Domain-3-Claude-Code-Configuration#3.3 Apply path-specific rules for conditional convention loading|Task 3.3]]). Pick a glob rule over a `CLAUDE.md` in each subfolder when the files are spread across the codebase, like tests next to their code: a `CLAUDE.md` only covers its own directory.
 
 ## Related
 - [[Grep]]

@@ -66,3 +66,6 @@ flowchart LR
 - [[Claude-Technologies-Reference#Hooks|Hooks (reference)]]
 - [[Claude-Technologies-Reference#MCP (Model Context Protocol)|MCP tools and structured errors (reference)]]
 - [[Claude-API-Model-Context-Protocol#Tools|MCP tools (Claude API course)]]: how a server defines a tool and what a raised error sends back
+- [[Claude-API-Tool-Use#Tool schemas|Tool schemas (Claude API course)]]: detailed descriptions tell `get_customer` and `lookup_order` apart
+- [[Confidence-Calibration#^exam-tip|Confidence Calibration & Human Review]]: self-reported confidence and sentiment are the wrong escalation triggers
+- [[Claude-API-Agents-and-Workflows#Routing|Routing (Claude API course)]]: a routing classifier is the distractor in this scenario's sample questions

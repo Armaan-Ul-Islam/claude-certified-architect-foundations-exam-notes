@@ -39,4 +39,6 @@ flowchart LR
 - [[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]: the schema fixes the shape, your code checks the values
 - [[Tool-Choice|Tool Choice]]: `any` for unknown document types, forced for a fixed first step
 - [[Message-Batches-API|Message Batches API]]: a forced `tool_choice` works inside a batch
+- [[Confidence-Calibration|Confidence Calibration & Human Review]]: calibrated field-level scores decide what goes to human review
+- [[Claude-API-Features-of-Claude#PDF support|PDF support (Claude API course)]]: a PDF reaches Claude as a `document` block
 - [[Agent-SDK-vs-Client-SDK|Agent SDK vs Client SDK]]: works at the API level

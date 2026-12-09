@@ -16,7 +16,7 @@ aliases:
 ---
 # Model Context Protocol
 
-← [[Claude-API-Features-of-Claude|Features of Claude]] · [[Claude-API-Anthropic-Client-SDK|All chapters]]
+← [[Claude-API-Features-of-Claude|Features of Claude]] · [[Claude-API-Anthropic-Client-SDK|All chapters]] · [[Claude-API-Agents-and-Workflows|Agents and Workflows]] →
 
 MCP is a communication layer that gives Claude tools and context without you writing all the tool code yourself. Each primitive below shows the server side, then the client side (prompts: server side only so far).
 
@@ -25,19 +25,19 @@ MCP is a communication layer that gives Claude tools and context without you wri
 ## Why MCP
 ---
 
-![Model Context Protocol shifts the burden of tool definitions and execution onto MCP servers: today our server holds the get_repos tool, its schema and its function, next to an empty MCP server and Claude](../assets/MCP-Shifts-Tool-Burden.png)
+![Model Context Protocol shifts the burden of tool definitions and execution onto MCP servers: today our server holds the get_repos tool, its schema and its function, next to an empty MCP server and Claude](../../assets/MCP-Shifts-Tool-Burden.png)
 
 Without MCP, our server holds every tool's schema and function: for Claude to work with GitHub, we'd write and maintain a tool for each action (repos, pull requests, issues, …).
 
-![MCP servers provide access to data or functionality implemented by some outside service: the get_repos tool, schema and function, now lives in an MCP server for GitHub, which calls GitHub, while our server talks to it and to Claude](../assets/MCP-Server-for-GitHub.png)
+![MCP servers provide access to data or functionality implemented by some outside service: the get_repos tool, schema and function, now lives in an MCP server for GitHub, which calls GitHub, while our server talks to it and to Claude](../../assets/MCP-Server-for-GitHub.png)
 
 An MCP server is an ordinary program, no AI inside. Anyone can write one, and services often publish an official one. MCP doesn't replace tool use: Claude still asks for a tool and our server still sends back the result. MCP only moves who writes and runs the tool.
 
-![Extending Claude with MCP: sentry-mcp discovers and fixes bugs logged in Sentry, playwright-mcp gives Claude browser automation to inspect the visual components it builds or troubleshoots, figma-context-mcp exposes Figma designs, mcp-atlassian gives access to Confluence and Jira, firecrawl-mcp-server adds web scraping, slack-mcp posts messages or replies to threads](../assets/MCP-Extending-Claude-Servers.png)
+![Extending Claude with MCP: sentry-mcp discovers and fixes bugs logged in Sentry, playwright-mcp gives Claude browser automation to inspect the visual components it builds or troubleshoots, figma-context-mcp exposes Figma designs, mcp-atlassian gives access to Confluence and Jira, firecrawl-mcp-server adds web scraping, slack-mcp posts messages or replies to threads](../../assets/MCP-Extending-Claude-Servers.png)
 
-![Our server holds an MCP client connected to two MCP servers, each offering tools, prompts and resources and calling its own outside service](../assets/MCP-Client-and-Servers.png)
+![Our server holds an MCP client connected to two MCP servers, each offering tools, prompts and resources and calling its own outside service](../../assets/MCP-Client-and-Servers.png)
 
-![MCP server primitives: tools are model-controlled, Claude decides when to call them and uses the results, to give Claude extra functionality; resources are app-controlled, our app decides when to read them and mainly uses the results, to get data into our app and add context to messages; prompts are user-controlled, the user decides when to use them, for workflows run from user input like a slash command, button click or menu option](../assets/MCP-Server-Primitives.png)
+![MCP server primitives: tools are model-controlled, Claude decides when to call them and uses the results, to give Claude extra functionality; resources are app-controlled, our app decides when to read them and mainly uses the results, to get data into our app and add context to messages; prompts are user-controlled, the user decides when to use them, for workflows run from user input like a slash command, button click or menu option](../../assets/MCP-Server-Primitives.png)
 
 On the exam: where to configure servers (`.mcp.json` or `~/.claude.json`) and when to build your own ([[Domain-2-Tool-Design-and-MCP#2.4 Integrate MCP servers into Claude Code and agent workflows|Task 2.4]], [[Claude-Technologies-Reference#MCP (Model Context Protocol)|MCP reference]]).
 
@@ -51,9 +51,9 @@ On the exam: where to configure servers (`.mcp.json` or `~/.claude.json`) and wh
 ## Client and server
 ---
 
-![Important note: normally a project implements either an MCP client or an MCP server; the course's project implements both, just to show how they work. Our server holds the MCP client, which talks to the MCP server](../assets/MCP-Client-or-Server.png)
+![Important note: normally a project implements either an MCP client or an MCP server; the course's project implements both, just to show how they work. Our server holds the MCP client, which talks to the MCP server](../../assets/MCP-Client-or-Server.png)
 
-![mcp_client.py: the MCP Client, a custom class we author to make the session easier to use, wraps the Client Session, the actual connection to the MCP server](../assets/MCP-Client-Session.png)
+![mcp_client.py: the MCP Client, a custom class we author to make the session easier to use, wraps the Client Session, the actual connection to the MCP server](../../assets/MCP-Client-Session.png)
 
 With the Python SDK (`mcp`), `mcp_server.py` serves documents kept in a dict, `docs` (document id → text), and `MCPClient` starts that server as a subprocess and talks to it over stdio.
 
@@ -66,7 +66,7 @@ On the exam: no SDK code. Claude Code and the Agent SDK have the client built in
 ## Tools
 ---
 
-![One query through MCP: our server gets the tool list from the MCP server through the MCP client (ListToolsRequest, ListToolsResult), sends the query and tools to Claude, gets a ToolUse back, has the MCP server run it against GitHub (CallToolRequest, CallToolResult), sends the toolResult to Claude and returns its answer, Your repositories are…](../assets/MCP-Tool-Call-Sequence.png)
+![One query through MCP: our server gets the tool list from the MCP server through the MCP client (ListToolsRequest, ListToolsResult), sends the query and tools to Claude, gets a ToolUse back, has the MCP server run it against GitHub (CallToolRequest, CallToolResult), sends the toolResult to Claude and returns its answer, Your repositories are…](../../assets/MCP-Tool-Call-Sequence.png)
 
 Claude never talks to the MCP server: our server stays in the loop, as in [[Claude-API-Tool-Use|plain tool use]]. On the wire, ListToolsRequest is `tools/list` and CallToolRequest is `tools/call`.
 
@@ -127,14 +127,14 @@ async with MCPClient(
 ## Resources
 ---
 
-![When a user types @, the MCP server must give us a list of documents, each a Resource; when a message mentions a document, the MCP server must give us that one document's contents, which go into the prompt in a document tag](../assets/MCP-Resources-Document-Mentions.png)
+![When a user types @, the MCP server must give us a list of documents, each a Resource; when a message mentions a document, the MCP server must give us that one document's contents, which go into the prompt in a document tag](../../assets/MCP-Resources-Document-Mentions.png)
 
 Claude never asks for a resource the way it asks for a tool: our app reads it by URI and puts the content in the prompt, as in the slide's `<document>` tag.
 
 On the exam: resources expose a content catalog (issue summaries, a documentation tree, database schemas) so the agent needs fewer exploratory tool calls ([[Domain-2-Tool-Design-and-MCP#2.4 Integrate MCP servers into Claude Code and agent workflows|Task 2.4]]).
 
 ### Defining resources
-![Resources let the MCP server expose data to the client, like GET request handlers in an HTTP server; they return any type of data, with mime_type as a hint to the client; two types, direct and templated](../assets/MCP-Resources-Direct-and-Templated.png)
+![Resources let the MCP server expose data to the client, like GET request handlers in an HTTP server; they return any type of data, with mime_type as a hint to the client; two types, direct and templated](../../assets/MCP-Resources-Direct-and-Templated.png)
 
 A direct resource has a fixed URI and lists the documents:
 
@@ -161,9 +161,9 @@ def fetch_doc(doc_id: str) -> str:
 ```
 
 ### Reading resources
-![Reading a resource: the user types What's in the @…, our code needs a list of document names for the autocomplete, the MCP client sends a ReadResourceRequest for docs://documents, and the MCP server answers with a ReadResourceResult holding the list of doc names](../assets/MCP-Read-Resource-Sequence.png)
+![Reading a resource: the user types What's in the @…, our code needs a list of document names for the autocomplete, the MCP client sends a ReadResourceRequest for docs://documents, and the MCP server answers with a ReadResourceResult holding the list of doc names](../../assets/MCP-Read-Resource-Sequence.png)
 
-`docs://documents` browses the document names for the `@` autocomplete, `docs://documents/report.pdf` fetches one document for the prompt. `read_resource` sends the ReadResourceRequest (`resources/read` on the wire) and uses the server's `mime_type` to decide how to parse what comes back:
+`read_resource` sends the ReadResourceRequest (`resources/read` on the wire) and uses the server's `mime_type` to decide how to parse what comes back:
 
 ```python
 async def read_resource(self, uri: str) -> Any:
@@ -186,14 +186,14 @@ Has moved since the course: in SDK v2, `read_resource()` takes the URI as a plai
 
 The user runs a prompt as a slash command:
 
-![The course's app: the user types /format plan.md, picking plan.md from an autocomplete of deposition.md, report.pdf, financials.docx, outlook.pdf, plan.md and spec.txt](../assets/MCP-Prompts-Format-Command.png)
+![The course's app: the user types /format plan.md, picking plan.md from an autocomplete of deposition.md, report.pdf, financials.docx, outlook.pdf, plan.md and spec.txt](../../assets/MCP-Prompts-Format-Command.png)
 
 Claude Code lists an MCP server's prompts as slash commands too, `/mcp__<server>__<prompt>`.
 
 On the exam: MCP prompts aren't in the exam guide, so they're out of scope.
 
 ### Defining prompts
-![Prompts define a set of user and assistant messages the client can use, and should be high quality, well tested and relevant to the overall purpose of the MCP server; the format prompt, format_document(doc_id), returns a list of messages](../assets/MCP-Prompts.png)
+![Prompts define a set of user and assistant messages the client can use, and should be high quality, well tested and relevant to the overall purpose of the MCP server; the format prompt, format_document(doc_id), returns a list of messages](../../assets/MCP-Prompts.png)
 
 `format_document` returns one `base.UserMessage`: an instruction to rewrite the document as Markdown with `edit_document`, with `doc_id` filled in.
 
@@ -210,7 +210,7 @@ mcp dev mcp_server.py
 
 Opens the MCP Inspector in the browser, to try the server without Claude or a client: Connect, List Tools, pick one, fill in its arguments and run it.
 
-![MCP Inspector connected over STDIO with uv run --with mcp mcp run mcp_server, its Tools tab listing read_doc_contents and edit_document, and History showing initialize then tools/list](../assets/MCP-Server-Inspector.png)
+![MCP Inspector connected over STDIO with uv run --with mcp mcp run mcp_server, its Tools tab listing read_doc_contents and edit_document, and History showing initialize then tools/list](../../assets/MCP-Server-Inspector.png)
 
 History logs each request the inspector sent, `initialize` first.
 

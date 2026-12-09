@@ -413,8 +413,8 @@ Request 4 sent all 7 messages, but response 4 holds only this one new message. I
 ## Exam links
 ---
 
-- **The request keeps growing.** Every tool result is sent again on every later call. So trim long tool output to the fields you need, and keep a "case facts" block so key details survive summarizing ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]]).
-- **Claude knows only what's in the list.** A subagent is just a new, empty list, which is why it doesn't inherit the coordinator's history (Tasks [[Domain-1-Agentic-Architecture#1.2 Orchestrate multi-agent systems with coordinator-subagent patterns|1.2]], [[Domain-1-Agentic-Architecture#1.3 Configure subagent invocation, context passing, and spawning|1.3]]).
+- **The request keeps growing.** Every tool result is sent again on every later call. So trim long tool output to the fields you need, and keep a "case facts" block so key details survive summarizing ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]]; see [[Context-Dilution|Context Dilution]]).
+- **Claude knows only what's in the list.** A subagent is just a new, empty list, which is why it doesn't inherit the coordinator's history (Tasks [[Domain-1-Agentic-Architecture#1.2 Orchestrate multi-agent systems with coordinator-subagent patterns|1.2]], [[Domain-1-Agentic-Architecture#1.3 Configure subagent invocation, context passing, and spawning|1.3]]; see [[Passing-Context-to-Subagents|Passing Context to Subagents]]).
 - **The Agent SDK and Claude Code keep this list for you.** You see the same pairs as `AssistantMessage` and `UserMessage`, and `/compact` shrinks the list when it gets long ([[Domain-5-Context-Management#5.4 Manage context effectively in large codebase exploration|Task 5.4]]).
 - **Stop on `stop_reason`**, never on the text or a turn count ([[Domain-1-Agentic-Architecture#1.1 Design and implement agentic loops for autonomous task execution|Task 1.1]]; see [[Agentic-Loop-Anti-Patterns|Agentic Loop Anti-Patterns]]).
 

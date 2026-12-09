@@ -22,14 +22,12 @@ Claude never runs your tools. It asks for one, your code runs it, and you send t
 ---
 
 ### Tool functions
-A plain Python function that your code runs when Claude asks for it. Give it descriptive argument names, validate its inputs, and raise clear errors: the error goes back to Claude, which can then try again.
-
-![Step 1, the tool function: a plain Python function with descriptive arguments that validates its inputs and raises meaningful errors](../assets/Tool-Use-Tool-Function.png)
+![Step 1, the tool function: a plain Python function with descriptive arguments that validates its inputs and raises meaningful errors](../../assets/Tool-Use-Tool-Function.png)
 
 ### Tool schemas
-The schema is how Claude learns the tool exists. `name` and `description` tell it when to use the tool, and `input_schema` describes the arguments as a JSON Schema. Clear, detailed descriptions like the ones below are what [[Domain-2-Tool-Design-and-MCP#2.1 Design effective tool interfaces with clear descriptions and boundaries|Task 2.1]] tests.
+The schema is how Claude learns the tool exists. Clear, detailed descriptions like the ones below are what [[Domain-2-Tool-Design-and-MCP#2.1 Design effective tool interfaces with clear descriptions and boundaries|Task 2.1]] tests.
 
-![Step 2, the JSON schema: name and description say when to use the tool, input_schema describes its arguments](../assets/Tool-Use-JSON-Schema.png)
+![Step 2, the JSON schema: name and description say when to use the tool, input_schema describes its arguments](../../assets/Tool-Use-JSON-Schema.png)
 
 ```python
 add_duration_to_datetime_schema = {
@@ -94,7 +92,7 @@ get_current_datetime_schema = ToolParam({
 ### Handling message blocks
 Pass the schemas in `tools`. When Claude wants a tool, the reply's `content` holds several blocks, such as a `text` block and a `tool_use` block, and `stop_reason` is `"tool_use"`. Add the whole `content` list to the history, not just its text.
 
-![Step 3, a multi-block message: the assistant's content list holds a text block and a tool_use block](../assets/Tool-Use-Multi-Block-Message.png)
+![Step 3, a multi-block message: the assistant's content list holds a text block and a tool_use block](../../assets/Tool-Use-Multi-Block-Message.png)
 
 ```python
 response = client.messages.create(
@@ -107,20 +105,17 @@ messages.append({"role": "assistant", "content": response.content})
 ```
 
 ### Sending tool results
-Run the tool, then send its output back in a `user` message as a `tool_result` block ([[User-vs-Assistant-Messages|why a user message]]):
-- `tool_use_id`: the `id` of the `tool_use` block it answers.
-- `content`: the tool's output, as a string.
-- `is_error`: `True` if the tool failed.
+Run the tool, then send its output back in a `user` message as a `tool_result` block ([[User-vs-Assistant-Messages|why a user message]]).
 
-![Step 4, the tool result block: it goes in a user message; tool_use_id matches the tool_use block, content is the output as a string, is_error flags a failure](../assets/Tool-Use-Tool-Result-Block.png)
+![Step 4, the tool result block: it goes in a user message; tool_use_id matches the tool_use block, content is the output as a string, is_error flags a failure](../../assets/Tool-Use-Tool-Result-Block.png)
 
 The two blocks side by side: the result's `tool_use_id` is the request's `id`, which is how Claude matches each result to its request.
 
-![A ToolUseBlock is Claude's request to use a tool: id, input (a dictionary of arguments), name and type "tool_use". A ToolResultBlock is your response: tool_use_id (the same id), content (the output as a string), is_error and type "tool_result"](../assets/Tool-Use-Block-vs-Result-Block.png)
+![A ToolUseBlock is Claude's request to use a tool: id, input (a dictionary of arguments), name and type "tool_use". A ToolResultBlock is your response: tool_use_id (the same id), content (the output as a string), is_error and type "tool_result"](../../assets/Tool-Use-Block-vs-Result-Block.png)
 
 If Claude asks for several tools at once, send all the results together in one user message, matched by ID in any order ([[Agentic-Loop-Message-Cycle#Rules|rules]]).
 
-![Two tool_use blocks in one assistant message, answered by two tool_result blocks in one user message, matched by ID](../assets/Tool-Use-Multiple-Tool-Results.png)
+![Two tool_use blocks in one assistant message, answered by two tool_result blocks in one user message, matched by ID](../../assets/Tool-Use-Multiple-Tool-Results.png)
 
 ```python
 tool_use_block = response.content[1]  # By order: assumes exactly one block comes first
@@ -139,7 +134,7 @@ messages.append({
 
 Then call Claude again with the same `tools` and the whole history. Repeat while `stop_reason` is `"tool_use"` ([[Agentic-Loop-Message-Cycle|agentic loop]]).
 
-![Step 5, calling Claude again: the request sends the tool schemas plus the whole history, the user's question, the assistant's text and tool_use blocks, and the user's tool_result](../assets/Tool-Use-Full-Request.png)
+![Step 5, calling Claude again: the request sends the tool schemas plus the whole history, the user's question, the assistant's text and tool_use blocks, and the user's tool_result](../../assets/Tool-Use-Full-Request.png)
 
 The history at that point, as printed:
 
@@ -156,15 +151,15 @@ The history at that point, as printed:
                'is_error': False}]}]
 ```
 
+On the exam: these steps are one turn of the agentic loop ([[Domain-1-Agentic-Architecture#1.1 Design and implement agentic loops for autonomous task execution|Task 1.1]]): send the request, check `stop_reason`, run the tools, append the results, call again.
+
 <br>
 
 ## Multiple tools and the loop
 ---
 
 ### Running multiple tools
-With several tools available, one reply can ask for more than one. Run every `tool_use` block and send all the results back in one user message.
-
-![A reply's content holds a text block and two calculator tool_use blocks; for each ToolUseBlock, run the tool with its inputs, put the output in a ToolResultBlock, then return all the ToolResultBlocks](../assets/Tool-Use-Run-Tools.png)
+![A reply's content holds a text block and two calculator tool_use blocks; for each ToolUseBlock, run the tool with its inputs, put the output in a ToolResultBlock, then return all the ToolResultBlocks](../../assets/Tool-Use-Run-Tools.png)
 
 Pass all the schemas in the request. This `chat` is the one from [[Claude-API-Accessing-Claude#Multi-Turn Conversations|Multi-Turn Conversations]], changed to take `tools` and return the whole message, not just its text:
 
@@ -177,7 +172,7 @@ response = chat(messages, tools=[
 ```
 
 > [!note] Fine-grained tool streaming
-> `fine_grained=True` streams each tool's input as Claude writes it, skipping the API's JSON buffering and validation, so your code must handle partial or invalid input (current API: `eager_input_streaming: true` on each tool).
+> `eager_input_streaming: true` on a tool (the course's `fine_grained=True`) streams its input as Claude writes it, skipping the API's JSON buffering and validation, so your code must handle partial or invalid input. Out of scope for the exam, like all streaming.
 
 `run_tool` sends each request to the function with that name:
 
@@ -225,17 +220,21 @@ def run_tools(message):
     return tool_result_blocks
 ```
 
-Add Claude's reply, then the result blocks as the next user message, and call Claude again.
+Add Claude's reply, then the result blocks as the next user message, and call Claude again ([[Agentic-Loop-Anti-Patterns#The correct pattern|the loop in code]]).
 
 ### Stop reason
 `stop_reason` says why Claude stopped, so it tells your loop what to do next: on `tool_use`, run the tools and call again; on the others, stop. The API can also return `pause_turn` and `refusal` ([[Claude-Technologies-Reference#Response fields|response fields]]).
 
-![Stop reason says why Claude stopped generating: tool_use, it needs to call a tool; end_turn, it finished its assistant message; max_tokens, it hit the output limit; stop_sequence, it hit one of your stop sequences](../assets/Tool-Use-Stop-Reason.png)
+![Stop reason says why Claude stopped generating: tool_use, it needs to call a tool; end_turn, it finished its assistant message; max_tokens, it hit the output limit; stop_sequence, it hit one of your stop sequences](../../assets/Tool-Use-Stop-Reason.png)
+
+On the exam: ending the loop on the reply's text or on an iteration cap, instead of on `stop_reason`, is an anti-pattern ([[Domain-1-Agentic-Architecture#1.1 Design and implement agentic loops for autonomous task execution|Task 1.1]], [[Agentic-Loop-Anti-Patterns|Agentic Loop Anti-Patterns]]).
 
 <br>
 
 ## Built-in tools
 ---
+
+On the exam: these two API tools aren't in the guide. "Built-in tools" there means Claude Code's Read, Write, Edit, Bash, Grep and Glob ([[Domain-2-Tool-Design-and-MCP#2.5 Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively|Task 2.5]]).
 
 ### Text editor tool
 Claude already knows this tool's schema, so you send only its `type` and `name`. Your code still carries out each command Claude sends: `view`, `str_replace`, `create`, `insert`. The version depends on the model, and `type` and `name` change together:

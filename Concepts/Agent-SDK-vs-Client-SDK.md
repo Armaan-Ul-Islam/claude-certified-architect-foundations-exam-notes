@@ -17,9 +17,9 @@ The **Client SDK** is the library for calling the Claude API, which is what the 
 | | Client SDK | Agent SDK |
 |---|---|---|
 | Package | `anthropic` (Python), `@anthropic-ai/sdk` (TS) | `claude-agent-sdk`, `@anthropic-ai/claude-agent-sdk` |
-| Agentic loop | You write it: check `stop_reason`, run tools, send results | Runs it for you |
+| [[Agentic-Loop-Message-Cycle\|Agentic loop]] | You write it: check `stop_reason`, run tools, send results | Runs it for you |
 | Tools | You define and run every tool | Built in (Read, Write, Edit, Bash, Grep, Glob) + MCP |
-| Typical features | `tool_choice`, JSON schemas, Message Batches API | Hooks, subagents via the Task tool, `allowedTools`, sessions |
+| Typical features | [[Tool-Choice\|`tool_choice`]], [[JSON-Schema-for-Structured-Extraction\|JSON schemas]], [[Message-Batches-API\|Message Batches API]] | Hooks, subagents via the Task tool, `allowedTools`, sessions |
 
 **In short:** the Client SDK sends one request to Claude at a time; the Agent SDK is a ready-made agent you configure.
 

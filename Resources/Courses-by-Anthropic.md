@@ -36,4 +36,3 @@ Suggested (from 1–7), in order:
 | 1st   | 2   | Building with the Claude API | ~9 hr      | 67       | https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api |
 | 2nd   | 4   | Claude Code in Action        | ~1 hr      | 9 + quiz | https://anthropic-partners.skilljar.com/claude-code-in-action         |
 |       |     | **Total**                    | **~10 hr** | **76**   |                                                                       |
-|       |     |                              |            |          |                                                                       |

@@ -13,9 +13,9 @@ confident: false
 ---
 # Grep (Task 2.5)
 
-> Grep for content search (searching file contents for patterns like function names, error messages, or import statements). Full form of grep is Global Regular Expression Print.
+> Grep for content search (searching file contents for patterns like function names, error messages, or import statements)
 
-**Grep** searches the text inside files and finds the lines that match a pattern. The pattern is a **regex** (regular expression). The name comes from the Unix `grep` command. By default it returns the list of matching files. It can also show the matching lines, or count them.
+**Grep** searches the text inside files and finds the lines that match a pattern. The pattern is a **regex** (regular expression). The name comes from the Unix `grep` command (Global Regular Expression Print). By default it returns the list of matching files. It can also show the matching lines, or count them.
 
 | Pattern | Finds |
 |---|---|

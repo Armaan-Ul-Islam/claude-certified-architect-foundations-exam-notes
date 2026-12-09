@@ -45,7 +45,7 @@ Diagrams of how the Claude API, Client SDK, Agent SDK, Claude Code and MCP serve
 |---|---|
 | `role` | Always `assistant` |
 | `content` | The new turn's blocks (see below) |
-| ★ `stop_reason` | `tool_use` → run the tools and call again. `end_turn` → done. `max_tokens` → cut off. (Also `pause_turn` for long server-tool runs, `refusal`) |
+| ★ `stop_reason` | `tool_use` → run the tools and call again. `end_turn` → done. `max_tokens` → cut off. (Also `stop_sequence`, `pause_turn` for long server-tool runs, `refusal`) |
 | `usage` | Input and output token counts |
 
 ### Content blocks
@@ -60,7 +60,7 @@ Diagrams of how the Claude API, Client SDK, Agent SDK, Claude Code and MCP serve
 | `redacted_thinking` | Claude | Reasoning flagged by safety systems, encrypted in `data`. Only there to hand back to Claude (see [[Claude-API-Features-of-Claude#Signature and redacted thinking\|redacted thinking]]) |
 
 ### Server tools
-`web_search`, `web_fetch`, `code_execution`: you only list them in `tools`. Anthropic's servers run them and put the result in the same response, so your code sends no `tool_result`. The course's code execution example: [[Claude-API-Features-of-Claude#Code execution|Code execution]].
+`web_search`, `web_fetch`, `code_execution`: you only list them in `tools`. Anthropic's servers run them and put the result in the same response, so your code sends no `tool_result`. The course's examples: [[Claude-API-Tool-Use#Web search tool|Web search tool]] and [[Claude-API-Features-of-Claude#Code execution|Code execution]].
 
 ### Prompt caching
 `cache_control` marks a prompt prefix (tools → system → messages) for reuse, so resending the same history costs less. For the exam, just know it exists. The course's rules for it: [[Claude-API-Features-of-Claude#Prompt caching|Prompt caching]].
@@ -148,6 +148,7 @@ Packages: `claude-agent-sdk` (Python), `@anthropic-ai/claude-agent-sdk` (TypeScr
 
 ### Tool names
 - **Built-in:** `Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `WebSearch`, `WebFetch`, ★ `Task` (starts a subagent; called `Agent` in current versions).
+- **Edit vs Read + Write:** `Edit` replaces one unique piece of text. When the text isn't unique, Edit fails, so `Read` the whole file and `Write` it back ([[Domain-2-Tool-Design-and-MCP#2.5 Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively|Task 2.5]]).
 - **MCP tools:** `mcp__<server>__<tool>`, e.g. `mcp__jira__get_issue`.
 
 See also: [[Grep]] and [[Glob]].
@@ -255,6 +256,7 @@ See also: [[Claude-Code-Headless-Mode|Claude Code Headless Mode]].
 | ★ `~/.claude/CLAUDE.md` | User-level instructions. Only for you, not shared through git |
 | ★ `CLAUDE.md` at the repo root | Project-level instructions, shared with the team |
 | ★ `CLAUDE.md` in a subfolder | Directory-level instructions for that part of the codebase |
+| `CLAUDE.local.md` at the repo root | Your private instructions for this one project. You add it to `.gitignore`, and it loads after the project file. Not in the exam guide's hierarchy |
 | ★ `@path/to/file.md` | Imports another file into CLAUDE.md, to keep it modular |
 | ★ `.claude/rules/*.md` + `paths:` | Rules that load only when editing files matching the glob |
 | ★ `.claude/commands/` vs `~/.claude/commands/` | Project slash commands (shared) vs personal ones |

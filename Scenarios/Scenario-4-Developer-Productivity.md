@@ -48,3 +48,5 @@ flowchart LR
 - [[Agent-SDK-vs-Client-SDK|Agent SDK vs Client SDK]]: built with the Agent SDK
 - [[Claude-Technologies-Reference#Claude Code configuration|Explore subagent (reference)]]
 - [[Claude-API-Model-Context-Protocol|Model Context Protocol (Claude API course)]]: the Jira, GitHub and DB servers; reuse existing ones, expose catalogs as resources
+- [[Claude-Technologies-Reference#MCP (Model Context Protocol)|MCP servers, .mcp.json and ~/.claude.json (reference)]]
+- [[Context-Dilution|Context Dilution]]: a long exploration degrades, hence the scratchpad file and the Explore subagent

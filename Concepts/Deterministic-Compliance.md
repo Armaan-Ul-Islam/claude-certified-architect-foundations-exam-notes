@@ -36,8 +36,10 @@ def process_refund(customer_id, amount):
 ```
 Or use a hook or prerequisite gate that blocks the `process_refund` tool call until verification has succeeded. Now it's **impossible** for the refund to run before verification, whatever Claude decides.
 
+Hooks on the exam ([[Domain-1-Agentic-Architecture#1.5 Apply Agent SDK hooks for tool call interception and data normalization|Task 1.5]], [[Claude-Technologies-Reference#Hooks|reference]]): a hook on the outgoing call blocks a policy violation, such as a refund over $500, and redirects to a human. A `PostToolUse` hook normalizes tool results (timestamps, status codes) before Claude sees them.
+
 > [!tip] Exam tip
-> If an answer says "add stronger wording to the prompt" (e.g., "CRITICAL: ALWAYS verify…") for a must-never-fail rule, it's the distractor. The right answer enforces the rule **programmatically** with hooks, gates, or tool-level checks.
+> If an answer says "add stronger wording to the prompt" (e.g., "CRITICAL: ALWAYS verify…") or "add few-shot examples" for a must-never-fail rule, it's the distractor ([[Scenario-1-Customer-Support|Scenario 1]]). The right answer enforces the rule **programmatically** with hooks, gates, or tool-level checks.
 
 ^exam-tip
 
