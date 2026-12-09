@@ -1,17 +1,17 @@
 ---
-type: "concept"
+type: concept
 domain: "[[Domain-4-Prompt-Engineering]]"
 tasks:
   - "4.3"
   - "4.4"
   - "5.5"
 tags:
-  - "api"
+  - api
 aliases:
-  - "JSON Schema for Structured Extraction"
-  - "Structured extraction"
-  - "Schema vs validation"
-confident: false
+  - JSON Schema for Structured Extraction
+  - Structured extraction
+  - Schema vs validation
+confident: true
 ---
 # JSON Schema for Structured Extraction (Task 4.3)
 

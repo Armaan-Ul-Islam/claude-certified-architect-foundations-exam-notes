@@ -1,14 +1,14 @@
 ---
-type: "concept"
+type: concept
 domain: "[[Domain-1-Agentic-Architecture]]"
 tasks:
   - "1.1"
 tags:
-  - "api"
+  - api
 aliases:
-  - "Agentic Loop Anti-Patterns"
-  - "When to stop the agentic loop"
-confident: false
+  - Agentic Loop Anti-Patterns
+  - When to stop the agentic loop
+confident: true
 ---
 # Agentic Loop Anti-Patterns (Task 1.1)
 

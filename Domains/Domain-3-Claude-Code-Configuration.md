@@ -11,6 +11,7 @@ aliases:
 **20% of the exam.** A primary domain in [[Scenario-2-Code-Generation|Scenario 2]], [[Scenario-4-Developer-Productivity|Scenario 4]], [[Scenario-5-Claude-Code-in-CI|Scenario 5]].
 
 ## 3.1 Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization
+- [[Claude-Code-Config-Precedence|Claude Code Config Precedence]]: where each CLAUDE.md, settings and MCP file goes, and which one wins
 - [[Claude-Technologies-Reference#Claude Code configuration|CLAUDE.md levels, CLAUDE.local.md and @imports (reference)]]
 
 ## 3.2 Create and configure custom slash commands and skills

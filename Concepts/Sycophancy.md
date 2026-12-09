@@ -7,9 +7,9 @@ aliases:
   - "People-pleasing"
 confident: false
 ---
-# Sycophancy (not in the exam guide)
+# Sycophancy
 
-The guide doesn't use this word, so this is general background.
+> [!not-in-exam] Not in the exam guide: general background
 
 **Sycophancy** is a model telling the user what they want to hear instead of what's true. It agrees with a wrong claim, praises weak work, or drops a correct answer when the user pushes back.
 

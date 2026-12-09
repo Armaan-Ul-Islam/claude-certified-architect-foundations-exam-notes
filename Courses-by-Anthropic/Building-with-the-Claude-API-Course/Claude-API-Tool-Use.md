@@ -234,7 +234,9 @@ On the exam: ending the loop on the reply's text or on an iteration cap, instead
 ## Built-in tools
 ---
 
-On the exam: these two API tools aren't in the guide. "Built-in tools" there means Claude Code's Read, Write, Edit, Bash, Grep and Glob ([[Domain-2-Tool-Design-and-MCP#2.5 Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively|Task 2.5]]).
+> [!not-in-exam] Not in the exam: the API's text editor and web search tools
+
+On the exam, "built-in tools" means Claude Code's Read, Write, Edit, Bash, Grep and Glob ([[Domain-2-Tool-Design-and-MCP#2.5 Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively|Task 2.5]]).
 
 ### Text editor tool
 Claude already knows this tool's schema, so you send only its `type` and `name`. Your code still carries out each command Claude sends: `view`, `str_replace`, `create`, `insert`. The version depends on the model, and `type` and `name` change together:

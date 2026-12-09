@@ -14,7 +14,8 @@ Names, fields and calls from the Claude API, Client SDK, Agent SDK, MCP and Clau
 
 ★ = named in the exam guide. Unmarked = not named, but connected to an exam topic.
 
-**Out of scope, so skip:** streaming / server-sent events, [[Claude-API-Features-of-Claude#Image support|vision]], computer use, token counting, pricing and rate limits, authentication, and prompt caching details (just know caching exists).
+> [!not-in-exam] Not in the exam, so skip
+> Streaming / server-sent events, [[Claude-API-Features-of-Claude#Image support|vision]], computer use, token counting, pricing and rate limits, authentication, and prompt caching details (just know caching exists).
 
 <br>
 
@@ -60,7 +61,7 @@ Diagrams of how the Claude API, Client SDK, Agent SDK, Claude Code and MCP serve
 | `redacted_thinking` | Claude | Reasoning flagged by safety systems, encrypted in `data`. Only there to hand back to Claude (see [[Claude-API-Features-of-Claude#Signature and redacted thinking\|redacted thinking]]) |
 
 ### Server tools
-`web_search`, `web_fetch`, `code_execution`: you only list them in `tools`. Anthropic's servers run them and put the result in the same response, so your code sends no `tool_result`. The course's examples: [[Claude-API-Tool-Use#Web search tool|Web search tool]] and [[Claude-API-Features-of-Claude#Code execution|Code execution]].
+`web_search`, `web_fetch`, `code_execution`: you only list them in `tools`. Anthropic's servers run them and put the result in the same response, so your code sends no `tool_result`. Claude still reads that result, so it's billed as input tokens. The course's examples: [[Claude-API-Tool-Use#Web search tool|Web search tool]] and [[Claude-API-Features-of-Claude#Code execution|Code execution]]. What they cost: [[Claude-API-Model-Context-Protocol#What a tool call costs|What a tool call costs]].
 
 ### Prompt caching
 `cache_control` marks a prompt prefix (tools → system → messages) for reuse, so resending the same history costs less. For the exam, just know it exists. The course's rules for it: [[Claude-API-Features-of-Claude#Prompt caching|Prompt caching]].
@@ -227,7 +228,7 @@ See also: [[Scenario-3-Multi-Agent-Research|Scenario 3: Multi-Agent Research Sys
 }
 ```
 
-How a server defines its tools, in the course: [[Claude-API-Model-Context-Protocol|Model Context Protocol]].
+How a server defines its tools, in the course: [[Claude-API-Model-Context-Protocol|Model Context Protocol]]. Which scope wins, with a folder picture: [[Claude-Code-Config-Precedence|Claude Code Config Precedence]].
 
 <br>
 
@@ -266,4 +267,4 @@ See also: [[Claude-Code-Headless-Mode|Claude Code Headless Mode]].
 | ★ Plan mode | Explore and plan before changing anything. For large or architectural changes |
 | ★ Explore subagent | Does verbose discovery in its own context and returns only a summary |
 
-See also: [[Glob]] for the `paths:` syntax, and [[Scenario-2-Code-Generation|Scenario 2: Code Generation with Claude Code]].
+See also: [[Claude-Code-Config-Precedence|Claude Code Config Precedence]] for where each file goes and which wins, [[Glob]] for the `paths:` syntax, and [[Scenario-2-Code-Generation|Scenario 2: Code Generation with Claude Code]].

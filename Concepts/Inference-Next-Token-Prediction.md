@@ -1,15 +1,15 @@
 ---
-type: "concept"
+type: concept
 tags:
-  - "llm-basics"
+  - llm-basics
 aliases:
-  - "Inference"
-  - "Next-token prediction"
-  - "How Claude predicts the next token"
-  - "How LLMs work"
-  - "Attention"
-  - "Embeddings"
-confident: false
+  - Inference
+  - Next-token prediction
+  - How Claude predicts the next token
+  - How LLMs work
+  - Attention
+  - Embeddings
+confident: true
 ---
 # Inference: How Claude Predicts the Next Token (background)
 
@@ -71,6 +71,8 @@ Similar meanings point the same way. **Cosine similarity** measures it: 1 same, 
 ![Two vectors 30 degrees apart: the cosine of the angle, 0.87, is the length of b's shadow on a, so they point almost the same way](../assets/Inference-Cosine-Similarity.png)
 
 [Open the interactive version](../assets/Inference-Cosine-Similarity.html): rotate b with the slider.
+
+The same idea for a whole text, not one token: an embedding model turns each chunk into one vector, and search picks the closest ([[Claude-API-RAG#Embeddings|Embeddings in RAG]]).
 
 ### Attention: look back, blend in
 The weights add up to 100%. Later tokens are hidden, so the model can't peek at the answer.

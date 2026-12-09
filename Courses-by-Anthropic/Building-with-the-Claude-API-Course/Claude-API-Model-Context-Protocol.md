@@ -122,6 +122,35 @@ async with MCPClient(
     print(result)
 ```
 
+### What a tool call costs
+> [!not-in-exam] Not in the exam: tool pricing
+
+Running a tool costs no tokens. You pay for what Claude reads and writes, plus a fee for some server tools.
+
+```mermaid
+flowchart LR
+    subgraph CLIENT["MCP or your own tool: your code runs it"]
+        direction LR
+        C1["Request<br/>tool definitions + messages<br/>💲 input"] --> C2["tool_use<br/>💲 output"] --> C3["Your code runs it<br/>free"] --> C4["tool_result sent back<br/>💲 input"]
+    end
+    subgraph SERVER["Server tool: Anthropic runs it, same request"]
+        direction LR
+        S1["Request<br/>tool definitions + messages<br/>💲 input"] --> S2["server_tool_use<br/>💲 output"] --> S3["Anthropic runs it<br/>fee below"] --> S4["Anthropic adds the result<br/>you send no tool_result<br/>💲 input: Claude reads it"]
+    end
+```
+
+| Server tool | Fee on top of tokens |
+|---|---|
+| `web_search` | $10 per 1,000 searches; a failed search is free |
+| `web_fetch` | None |
+| `code_execution` | Free alongside web search or fetch; otherwise 1,550 free hours a month, then $0.05 per container-hour |
+
+- Every tool definition, plus a ~290-token tool system prompt, is input on **every** request, used or not, so a server with many tools costs even when idle.
+- A result stays in the history, so it's input again on every later turn unless cached.
+- `usage.server_tool_use` counts the calls (`web_search_requests`, …).
+
+On the exam, the reason to give an agent few tools is reliable selection, not cost ([[Domain-2-Tool-Design-and-MCP#2.3 Distribute tools appropriately across agents and configure tool choice|Task 2.3]]).
+
 <br>
 
 ## Resources
@@ -184,13 +213,14 @@ Has moved since the course: in SDK v2, `read_resource()` takes the URI as a plai
 ## Prompts
 ---
 
+> [!not-in-exam] Not in the exam: MCP prompts
+
 The user runs a prompt as a slash command:
 
 ![The course's app: the user types /format plan.md, picking plan.md from an autocomplete of deposition.md, report.pdf, financials.docx, outlook.pdf, plan.md and spec.txt](../../assets/MCP-Prompts-Format-Command.png)
 
 Claude Code lists an MCP server's prompts as slash commands too, `/mcp__<server>__<prompt>`.
 
-On the exam: MCP prompts aren't in the exam guide, so they're out of scope.
 
 ### Defining prompts
 ![Prompts define a set of user and assistant messages the client can use, and should be high quality, well tested and relevant to the overall purpose of the MCP server; the format prompt, format_document(doc_id), returns a list of messages](../../assets/MCP-Prompts.png)
@@ -204,6 +234,8 @@ Has moved since the course: in SDK v2, `base` (`from mcp.server.fastmcp.prompts 
 ## The server inspector
 ---
 
+> [!not-in-exam] Not in the exam: the MCP inspector
+
 ```bash
 mcp dev mcp_server.py
 ```
@@ -216,4 +248,3 @@ History logs each request the inspector sent, `initialize` first.
 
 Has moved since the slide: the 2026-07-28 MCP spec deprecates Sampling and Roots (two of the tabs), and logging. They still work with servers on older spec versions.
 
-The inspector is out of scope for the exam.

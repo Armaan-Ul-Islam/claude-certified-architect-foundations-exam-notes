@@ -23,7 +23,9 @@ Two course chapters in one note: how to measure a prompt, then techniques that i
 ## Prompt Evaluation
 ---
 
-On the exam: eval datasets and graders aren't in the guide. The nearest is refining a prompt on a sample set before a batch run ([[Domain-4-Prompt-Engineering#4.5 Design efficient batch processing strategies|Task 4.5]]).
+> [!not-in-exam] Not in the exam: eval datasets and graders
+
+The nearest exam topic is refining a prompt on a sample set before a batch run ([[Domain-4-Prompt-Engineering#4.5 Design efficient batch processing strategies|Task 4.5]]).
 
 ### The eval workflow
 ![Prompt evaluation: draft a prompt, create an eval dataset, feed it through Claude, then score each response with a grader](../../assets/Prompt-Evaluation-Workflow.png)

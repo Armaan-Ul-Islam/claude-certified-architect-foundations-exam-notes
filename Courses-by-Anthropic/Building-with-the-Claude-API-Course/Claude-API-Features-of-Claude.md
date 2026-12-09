@@ -77,6 +77,8 @@ Read the reply by block type, since thinking blocks come first ([[Claude-API-Acc
 ## Image support
 ---
 
+> [!not-in-exam] Not in the exam: vision
+
 An image goes in an `image` block in the user message, next to a `text` block that asks about it.
 
 ![Our server sends Claude a user message with an image block, holding the raw image data, and a text block, What do you see in this image?, and Claude answers with a text block, I see a tall tree…](../../assets/Image-Support-Message-Flow.png)
@@ -109,7 +111,7 @@ add_user_message(messages, [
 
 For an image on the web, the `source` is `{"type": "url", "url": "https://…"}` instead.
 
-Some limits have moved since the slide: on the Claude API, `claude-opus-5-5` takes up to 600 images of 10 MB each (base64), the smaller size cap applies only above 20 images, and an image costs one token per 28×28-pixel patch, with anything over 2,576 px on the long edge or 4,784 tokens scaled down first. Vision is out of scope for the exam.
+Some limits have moved since the slide: on the Claude API, `claude-opus-5-5` takes up to 600 images of 10 MB each (base64), the smaller size cap applies only above 20 images, and an image costs one token per 28×28-pixel patch, with anything over 2,576 px on the long edge or 4,784 tokens scaled down first.
 
 <br>
 
@@ -211,6 +213,8 @@ For the exam, just know caching exists ([[Claude-Technologies-Reference#Prompt c
 ## Files API
 ---
 
+> [!not-in-exam] Not in the exam: the Files API
+
 Upload a file once, then refer to it by its id instead of sending its bytes in every request.
 
 ![Files API: our server sends a file upload request and gets back FileMetadata with an id; a user message then holds an image block whose source is the file by that file_id, plus a text block, What do you see in this image?, and Claude answers with a text block, I see a tall tree…](../../assets/Files-API-Upload-Flow.png)
@@ -219,12 +223,14 @@ Upload a file once, then refer to it by its id instead of sending its bytes in e
 file_metadata = upload('streaming.csv')
 ```
 
-`upload` is the course's helper, and `file_metadata.id` then goes in an `image`, `document` or `container_upload` block. The Files API has moved since the course: it's out of beta, so the SDK call is `client.files.upload(...)` with no beta header. The exam guide doesn't name the Files API.
+`upload` is the course's helper, and `file_metadata.id` then goes in an `image`, `document` or `container_upload` block. The Files API has moved since the course: it's out of beta, so the SDK call is `client.files.upload(...)` with no beta header.
 
 <br>
 
 ## Code execution
 ---
+
+> [!not-in-exam] Not in the exam: code execution
 
 A server tool: Claude writes code and runs it in a sandbox on Anthropic's servers, and the code, its output and the answer all come back in one response.
 
@@ -262,4 +268,4 @@ A file the code saves, such as the plot, comes back as a `file_id` in the tool r
 
 The tool has moved since the course: the current type is `code_execution_20260521`, which runs Bash as well as Python and needs no beta header, and a command's result comes back as a `bash_code_execution_tool_result` block.
 
-Code execution isn't in the exam guide. Worth keeping: it's a server tool, so you only list it in `tools`, Anthropic runs it, and your code sends no `tool_result` ([[Claude-Technologies-Reference#Server tools|Server tools]]).
+Worth keeping: it's a server tool, so you only list it in `tools`, Anthropic runs it, and your code sends no `tool_result` ([[Claude-Technologies-Reference#Server tools|Server tools]]).

@@ -27,3 +27,37 @@ body {
 .callout {
   border-radius: 8px;
 }
+
+/* Not-in-exam badge: a small yellow callout, `> [!not-in-exam] Not in the exam: …`,
+   marking material the exam guide doesn't cover so it can be skipped before the exam. */
+.callout[data-callout="not-in-exam"] {
+  --callout-color: rgb(234, 179, 8);
+  --callout-icon: lucide-alert-triangle;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  margin: 0.4em 0 0.8em;
+  border-radius: 6px;
+  font-size: 0.82em;
+}
+
+.callout[data-callout="not-in-exam"] .callout-title {
+  gap: 6px;
+}
+
+.callout[data-callout="not-in-exam"] .callout-icon .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.callout[data-callout="not-in-exam"] .callout-content {
+  padding-top: 2px;
+}
+
+.callout[data-callout="not-in-exam"] .callout-content p {
+  margin: 0.2em 0;
+}
+
+.theme-light .callout[data-callout="not-in-exam"] .callout-title {
+  color: rgb(161, 98, 7);
+}

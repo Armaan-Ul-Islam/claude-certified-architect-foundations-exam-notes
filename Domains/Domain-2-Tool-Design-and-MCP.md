@@ -24,6 +24,7 @@ aliases:
 - [[Claude-Technologies-Reference#Agent SDK|AgentDefinition tools (reference)]]: each subagent gets its own subset of tools
 
 ## 2.4 Integrate MCP servers into Claude Code and agent workflows
+- [[Claude-Code-Config-Precedence|Claude Code Config Precedence]]: `.mcp.json` vs `~/.claude.json`, and which scope wins
 - [[Claude-Technologies-Reference#MCP (Model Context Protocol)|MCP servers, .mcp.json and ~/.claude.json (reference)]]
 - [[Claude-API-Model-Context-Protocol#Why MCP|Why MCP (Claude API course)]]: reuse a community server for standard integrations
 - [[Claude-API-Model-Context-Protocol#Tools|MCP tools (Claude API course)]]: every server's tools are available at once, and the description decides whether one beats a built-in like Grep

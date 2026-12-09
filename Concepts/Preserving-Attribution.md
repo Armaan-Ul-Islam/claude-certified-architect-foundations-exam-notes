@@ -1,15 +1,15 @@
 ---
-type: "concept"
+type: concept
 domain: "[[Domain-1-Agentic-Architecture]]"
 tasks:
   - "1.3"
   - "5.6"
 tags:
-  - "agent-sdk"
+  - agent-sdk
 aliases:
-  - "Passing Information Between Agents & Preserving Attribution"
-  - "Attribution"
-confident: false
+  - Passing Information Between Agents & Preserving Attribution
+  - Attribution
+confident: true
 ---
 # Passing Information Between Agents & Preserving Attribution (Task 1.3)
 

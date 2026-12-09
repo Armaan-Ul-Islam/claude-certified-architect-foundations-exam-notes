@@ -38,6 +38,9 @@ Every exam tip in the vault on one page. Each tip is embedded from its note, so 
 **[[Claude-Code-Headless-Mode|Claude Code Headless Mode]]**
 ![[Claude-Code-Headless-Mode#^exam-tip]]
 
+**[[Claude-Code-Config-Precedence|Claude Code Config Precedence]]**
+![[Claude-Code-Config-Precedence#^exam-tip]]
+
 ## [[Domain-4-Prompt-Engineering|Domain 4: Prompt Engineering & Structured Output]]
 
 **[[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]**

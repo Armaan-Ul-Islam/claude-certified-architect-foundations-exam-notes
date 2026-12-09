@@ -24,13 +24,15 @@ Retrieval Augmented Generation (RAG): split a long document into chunks, find th
 ## The idea
 ---
 
+> [!not-in-exam] Not in the exam: RAG
+
 ![Option 2: break the document up into many chunks, such as Strategy Outlook, Balance Sheet and Risk Factors, and put the ones relevant to the question in the prompt](../../assets/RAG-Document-to-Chunks.png)
 
 ![The user's question, What risks does this company face?, and the relevant chunks go into the prompt inside user_question and financial_document tags](../../assets/RAG-Relevant-Chunks-in-Prompt.png)
 
 Option 1, the whole document in every prompt, runs into the context limit, costs more, and [[Inference-Next-Token-Prediction#^attention-dilution|spreads Claude's attention thinner]].
 
-RAG isn't in the exam guide. The nearest idea is keeping only the relevant content in context ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]], [[Context-Dilution|Context Dilution]]).
+The nearest exam idea is keeping only the relevant content in context ([[Domain-5-Context-Management#5.1 Manage conversation context to preserve critical information across long interactions|Task 5.1]], [[Context-Dilution|Context Dilution]]).
 
 <br>
 
@@ -62,6 +64,8 @@ On the exam: chunking appears only as the fix for a batch document that exceeded
 ## Embeddings
 ---
 
+> [!not-in-exam] Not in the exam: embedding models
+
 ![Text embeddings: an embedding model turns each text, such as I'm very happy today!, into a list of numbers that represents its meaning](../../assets/RAG-Text-Embeddings.png)
 
 ![Each number scores some quality of the text, such as how happy or how formal it is, but nobody knows exactly what each number measures](../../assets/RAG-Embedding-Scores.png)
@@ -74,14 +78,14 @@ def generate_embedding(text, model="voyage-3-large", input_type="query"):
     return result.embeddings[0]
 ```
 
-Embedding models are out of scope for the exam.
+Inside Claude each token gets a vector the same way, and closeness is measured the same way ([[Inference-Next-Token-Prediction#Vectors: direction is meaning|Vectors: direction is meaning]]).
 
 <br>
 
 ## The RAG flow
 ---
 
-Vector database details are out of scope for the exam.
+> [!not-in-exam] Not in the exam: vector database details
 
 ### Embed and store the chunks
 ![Generate embeddings: an imaginary two-number model scores Medical Research (.97, 0.34) and Software Engineering (.30, .97) on medicine and software](../../assets/RAG-Generate-Embeddings.png)
@@ -129,10 +133,11 @@ for document, distance in results:
 ## Lexical search (BM25)
 ---
 
+> [!not-in-exam] Not in the exam: BM25 and hybrid search
+
 Embeddings can miss an exact term such as the incident ID `INC-2023-Q4-011`. BM25 finds it by giving rare terms more weight, and its results are merged with the semantic ones.
 
 ![Hybrid search: for What happened with INC-2023-Q4-011?, semantic search with embeddings and lexical search with classic text search run side by side, and their results are merged](../../assets/RAG-Hybrid-Search.png)
 
 ![BM25: tokenize the query, count how often each term appears across all documents, give rarer terms more importance, then pick the chunk that uses the higher-weighted terms most](../../assets/RAG-BM25-Steps.png)
 
-BM25 and hybrid search aren't in the exam guide.

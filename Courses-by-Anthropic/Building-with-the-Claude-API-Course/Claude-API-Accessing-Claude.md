@@ -34,7 +34,7 @@ What happens inside the model at each stage, step by step and with interactive d
 
 ![Response fields: message, usage, stop reason](../../assets/Accessing-the-API-Response-Fields.png)
 
-Tokenization and model internals are out of scope for the exam.
+> [!not-in-exam] Not in the exam: tokenization and model internals
 
 <br>
 
@@ -70,7 +70,7 @@ client = Anthropic()
 model = "claude-opus-5-5"
 ```
 
-Authentication and API keys are out of scope for the exam.
+> [!not-in-exam] Not in the exam: authentication and API keys
 
 <br>
 
@@ -185,10 +185,11 @@ def chat(messages):
 
 On the exam: a system prompt is guidance, not a guarantee, so a step that must happen is enforced in code ([[Domain-1-Agentic-Architecture#1.4 Implement multi-step workflows with enforcement and handoff patterns|Task 1.4]], [[Deterministic-Compliance|Deterministic Compliance]]). Its wording can also skew tool selection ([[Domain-2-Tool-Design-and-MCP#2.1 Design effective tool interfaces with clear descriptions and boundaries|Task 2.1]]).
 
-<br>
 
 ## Temperature
 ---
+
+> [!not-in-exam] Not in the exam: temperature
 
 `temperature` (0 to 1) changes how likely each next token is to be picked: low gives predictable output, high makes varied output more likely, never guaranteed ([[Inference-Next-Token-Prediction#Picking the next token|how the pick works]]).
 
@@ -211,12 +212,14 @@ params = {
 
 Newer models, including `claude-opus-5-5` above, reject `temperature` with a 400 error. It still works on older models such as Claude Sonnet 4.6 with an older SDK.
 
-Temperature isn't in the exam guide. For consistent output, its answer is few-shot examples ([[Domain-4-Prompt-Engineering#4.2 Apply few-shot prompting to improve output consistency and quality|Task 4.2]]).
+For consistent output, the exam's answer is few-shot examples ([[Domain-4-Prompt-Engineering#4.2 Apply few-shot prompting to improve output consistency and quality|Task 4.2]]).
 
 <br>
 
 ## Response Streaming
 ---
+
+> [!not-in-exam] Not in the exam: streaming
 
 Streaming sends the reply in pieces as it's generated, so the user sees text right away.
 
@@ -234,12 +237,13 @@ with client.messages.stream(
     final_message = stream.get_final_message()  # Get the complete message for database storage
 ```
 
-Streaming is out of scope for the exam.
 
 <br>
 
 ## Stop Sequences
 ---
+
+> [!not-in-exam] Not in the exam: stop sequences and prefills
 
 `stop_sequences` ends the reply as soon as Claude writes one of the listed strings. The response then has `stop_reason: "stop_sequence"`.
 
@@ -247,4 +251,4 @@ Streaming is out of scope for the exam.
 
 The slide also prefills the assistant message to start the JSON. Current models, including `claude-opus-5-5`, reject a prefill with a 400 error, so for JSON use tool use with a schema ([[JSON-Schema-for-Structured-Extraction|JSON Schema for Structured Extraction]]).
 
-Stop sequences and prefills aren't in the exam guide. Its route to reliable JSON is that same tool use with a schema ([[Domain-4-Prompt-Engineering#4.3 Enforce structured output using tool use and JSON schemas|Task 4.3]]).
+The exam's route to reliable JSON is that same tool use with a schema ([[Domain-4-Prompt-Engineering#4.3 Enforce structured output using tool use and JSON schemas|Task 4.3]]).
